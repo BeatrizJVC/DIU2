@@ -20,8 +20,7 @@ export interface Assistant {
   phone: string;
   availableHours: number;
   experience: AssistantExperience[];
-  skills: string[];
-  languages: string[];
+  subjectGrade: number; // Nota con la que aprobó la asignatura
   isSelected: boolean;
   profileImage?: string;
   cv?: string;

@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react';
-import { Assistant } from '@/types/assistant';
-import { mockAssistants, mockSubject } from '@/data/mockData';
+import { Assistant, Subject } from '@/types/assistant';
+import { mockAssistants, mockSubjects } from '@/data/mockData';
 import { AssistantCard } from '@/components/AssistantCard';
 import { AssistantHistoryModal } from '@/components/AssistantHistoryModal';
 import { AssistantFilters } from '@/components/AssistantFilters';
 import { SelectedAssistants } from '@/components/SelectedAssistants';
+import { SubjectSelector } from '@/components/SubjectSelector';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -32,6 +33,7 @@ const Index = () => {
   const [assistants, setAssistants] = useState<Assistant[]>(mockAssistants);
   const [selectedAssistant, setSelectedAssistant] = useState<Assistant | null>(null);
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
+  const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [filters, setFilters] = useState<FiltersState>({
     search: '',
     type: 'all',
@@ -110,9 +112,11 @@ const Index = () => {
   };
 
   const handleConfirmSelection = () => {
+    if (!selectedSubject) return;
+    
     toast({
       title: "Selección confirmada",
-      description: `Has seleccionado ${selectedAssistants.length} ayudantes para ${mockSubject.name}.`,
+      description: `Has seleccionado ${selectedAssistants.length} ayudantes para ${selectedSubject.name}.`,
     });
     
     // Here you would typically save to backend
@@ -136,84 +140,93 @@ const Index = () => {
             <div className="text-right">
               <div className="flex items-center space-x-2 text-sm opacity-90">
                 <User className="h-4 w-4" />
-                <span>Prof. {mockSubject.professor}</span>
+                <span>Prof. Carlos Mendoza</span>
               </div>
               <div className="flex items-center space-x-2 text-sm opacity-90">
                 <Calendar className="h-4 w-4" />
-                <span>{mockSubject.semester} {mockSubject.year}</span>
+                <span>Período Académico 2024</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Subject Info */}
+      {/* Subject Selector */}
       <div className="container mx-auto px-4 py-6">
-        <Card className="mb-6 shadow-soft">
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <BookOpen className="h-6 w-6 text-primary" />
-                <div>
-                  <h2 className="text-xl font-semibold">{mockSubject.name}</h2>
-                  <p className="text-sm text-muted-foreground font-normal">
-                    Código: {mockSubject.code}
-                  </p>
+        <SubjectSelector
+          subjects={mockSubjects}
+          selectedSubject={selectedSubject}
+          onSubjectChange={setSelectedSubject}
+        />
+
+        {selectedSubject && (
+          <Card className="mb-6 shadow-soft">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <BookOpen className="h-6 w-6 text-primary" />
+                  <div>
+                    <h2 className="text-xl font-semibold">{selectedSubject.name}</h2>
+                    <p className="text-sm text-muted-foreground font-normal">
+                      Código: {selectedSubject.code}
+                    </p>
+                  </div>
+                </div>
+                <Badge className="bg-gradient-primary text-primary-foreground">
+                  Máx. {selectedSubject.maxAssistants} ayudantes
+                </Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+                <div className="flex items-center space-x-2">
+                  <Users className="h-4 w-4 text-primary" />
+                  <span className="text-muted-foreground">Postulantes:</span>
+                  <span className="font-medium">{assistants.length}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <GraduationCap className="h-4 w-4 text-success" />
+                  <span className="text-muted-foreground">Seleccionados:</span>
+                  <span className="font-medium">{selectedAssistants.length}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Clock className="h-4 w-4 text-warning" />
+                  <span className="text-muted-foreground">Horas totales:</span>
+                  <span className="font-medium">
+                    {selectedAssistants.reduce((sum, a) => sum + a.availableHours, 0)}h
+                  </span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Star className="h-4 w-4 text-academic" />
+                  <span className="text-muted-foreground">PGA promedio:</span>
+                  <span className="font-medium">
+                    {selectedAssistants.length > 0 
+                      ? (selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length).toFixed(1)
+                      : '---'
+                    }
+                  </span>
                 </div>
               </div>
-              <Badge className="bg-gradient-primary text-primary-foreground">
-                Máx. {mockSubject.maxAssistants} ayudantes
-              </Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
-              <div className="flex items-center space-x-2">
-                <Users className="h-4 w-4 text-primary" />
-                <span className="text-muted-foreground">Postulantes:</span>
-                <span className="font-medium">{assistants.length}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <GraduationCap className="h-4 w-4 text-success" />
-                <span className="text-muted-foreground">Seleccionados:</span>
-                <span className="font-medium">{selectedAssistants.length}</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Clock className="h-4 w-4 text-warning" />
-                <span className="text-muted-foreground">Horas totales:</span>
-                <span className="font-medium">
-                  {selectedAssistants.reduce((sum, a) => sum + a.availableHours, 0)}h
-                </span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Star className="h-4 w-4 text-academic" />
-                <span className="text-muted-foreground">PGA promedio:</span>
-                <span className="font-medium">
-                  {selectedAssistants.length > 0 
-                    ? (selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length).toFixed(1)
-                    : '---'
-                  }
-                </span>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Main Content */}
-          <div className="lg:col-span-3 space-y-6">
-            {/* Filters */}
-            <AssistantFilters
-              filters={filters}
-              onFiltersChange={setFilters}
-              totalCount={assistants.length}
-              filteredCount={filteredAssistants.length}
-              selectedCount={selectedAssistants.length}
-            />
+        {selectedSubject && (
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            {/* Main Content */}
+            <div className="lg:col-span-3 space-y-6">
+              {/* Filters */}
+              <AssistantFilters
+                filters={filters}
+                onFiltersChange={setFilters}
+                totalCount={assistants.length}
+                filteredCount={filteredAssistants.length}
+                selectedCount={selectedAssistants.length}
+              />
 
-            {/* Assistants Grid */}
-            <div>
-              {filteredAssistants.length === 0 ? (
+              {/* Assistants Grid */}
+              <div>
+                {filteredAssistants.length === 0 ? (
                 <Card>
                   <CardContent className="py-12">
                     <div className="text-center text-muted-foreground">
@@ -239,16 +252,17 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Sidebar - Selected Assistants */}
-          <div className="lg:col-span-1">
-            <SelectedAssistants
-              selectedAssistants={selectedAssistants}
-              maxAssistants={mockSubject.maxAssistants}
-              onRemoveAssistant={handleRemoveAssistant}
-              onConfirmSelection={handleConfirmSelection}
-            />
+            {/* Sidebar - Selected Assistants */}
+            <div className="lg:col-span-1">
+              <SelectedAssistants
+                selectedAssistants={selectedAssistants}
+                maxAssistants={selectedSubject.maxAssistants}
+                onRemoveAssistant={handleRemoveAssistant}
+                onConfirmSelection={handleConfirmSelection}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* History Modal */}

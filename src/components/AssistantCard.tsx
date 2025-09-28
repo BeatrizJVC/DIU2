@@ -11,7 +11,8 @@ import {
   Mail, 
   Eye, 
   Check,
-  User
+  User,
+  Award
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -100,15 +101,21 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
           </div>
           
           <div className="flex items-center space-x-2">
+            <Award className="h-4 w-4 text-success" />
+            <span className="text-muted-foreground">Nota:</span>
+            <span className="font-medium">{assistant.subjectGrade.toFixed(1)}</span>
+          </div>
+          
+          <div className="flex items-center space-x-2">
             <Clock className="h-4 w-4 text-primary" />
             <span className="text-muted-foreground">Horas:</span>
             <span className="font-medium">{assistant.availableHours}h</span>
           </div>
-          
-          <div className="flex items-center space-x-2">
-            <Mail className="h-4 w-4 text-primary" />
-            <span className="text-muted-foreground truncate">{assistant.email}</span>
-          </div>
+        </div>
+
+        <div className="flex items-center space-x-2 text-sm">
+          <Mail className="h-4 w-4 text-primary" />
+          <span className="text-muted-foreground truncate">{assistant.email}</span>
         </div>
 
         <div>

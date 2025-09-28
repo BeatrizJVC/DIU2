@@ -132,40 +132,22 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
             </CardContent>
           </Card>
 
-          {/* Habilidades */}
+          {/* Nota de la Asignatura */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Award className="h-5 w-5 text-primary" />
-                <span>Habilidades</span>
+                <span>Nota de la Asignatura</span>
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {assistant.skills.map((skill, index) => (
-                  <Badge key={index} variant="secondary" className="text-xs">
-                    {skill}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Idiomas */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center space-x-2">
-                <Languages className="h-5 w-5 text-primary" />
-                <span>Idiomas</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {assistant.languages.map((language, index) => (
-                  <Badge key={index} variant="outline" className="text-xs">
-                    {language}
-                  </Badge>
-                ))}
+              <div className="text-center">
+                <div className="text-3xl font-bold text-primary mb-2">
+                  {assistant.subjectGrade.toFixed(1)}
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Nota con la que aprobó la asignatura
+                </p>
               </div>
             </CardContent>
           </Card>
