@@ -113,7 +113,7 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
                 <span className="text-muted-foreground">PGA:</span>
                 <div className="flex items-center space-x-2">
                   <Star className="h-4 w-4 text-academic" />
-                  <span className="font-medium">{assistant.gpa.toFixed(1)}</span>
+                  <span className="font-medium">{assistant.gpa}</span>
                 </div>
               </div>
               <div className="flex justify-between">
@@ -143,7 +143,7 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
             <CardContent>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">
-                  {assistant.subjectGrade.toFixed(1)}
+                  {assistant.subjectGrade}
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Nota con la que aprobó la asignatura

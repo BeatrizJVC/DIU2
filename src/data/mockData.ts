@@ -40,13 +40,13 @@ export const mockAssistants: Assistant[] = [
     email: 'maria.gonzalez@usm.cl',
     studentId: '2021123456',
     type: 'A',
-    gpa: 6.8,
+    gpa: 87,
     year: 4,
     major: 'Ingeniería Civil en Computación',
     phone: '+56 9 1234 5678',
     availableHours: 20,
     isSelected: false,
-    subjectGrade: 6.5,
+    subjectGrade: 85,
     experience: [
       {
         subject: 'Programación Avanzada',
@@ -70,13 +70,13 @@ export const mockAssistants: Assistant[] = [
     email: 'juan.silva@usm.cl',
     studentId: '2022234567',
     type: 'B',
-    gpa: 6.2,
+    gpa: 72,
     year: 3,
     major: 'Ingeniería Civil Industrial',
     phone: '+56 9 2345 6789',
     availableHours: 15,
     isSelected: true,
-    subjectGrade: 6.0,
+    subjectGrade: 70,
     experience: [
       {
         subject: 'Investigación de Operaciones',
@@ -93,13 +93,13 @@ export const mockAssistants: Assistant[] = [
     email: 'sofia.ramirez@usm.cl',
     studentId: '2023345678',
     type: 'C',
-    gpa: 5.8,
+    gpa: 68,
     year: 2,
     major: 'Ingeniería Civil en Computación',
     phone: '+56 9 3456 7890',
     availableHours: 10,
     isSelected: false,
-    subjectGrade: 5.5,
+    subjectGrade: 65,
     experience: []
   },
   {
@@ -108,13 +108,13 @@ export const mockAssistants: Assistant[] = [
     email: 'diego.morales@usm.cl',
     studentId: '2021456789',
     type: 'A',
-    gpa: 7.0,
+    gpa: 92,
     year: 5,
     major: 'Ingeniería Civil Matemática',
     phone: '+56 9 4567 8901',
     availableHours: 25,
     isSelected: true,
-    subjectGrade: 6.8,
+    subjectGrade: 88,
     experience: [
       {
         subject: 'Cálculo III',
@@ -138,13 +138,13 @@ export const mockAssistants: Assistant[] = [
     email: 'valentina.torres@usm.cl',
     studentId: '2022567890',
     type: 'B',
-    gpa: 6.5,
+    gpa: 78,
     year: 3,
     major: 'Ingeniería Civil Química',
     phone: '+56 9 5678 9012',
     availableHours: 18,
     isSelected: false,
-    subjectGrade: 6.2,
+    subjectGrade: 75,
     experience: [
       {
         subject: 'Termodinámica',
@@ -161,13 +161,104 @@ export const mockAssistants: Assistant[] = [
     email: 'andres.castillo@usm.cl',
     studentId: '2023678901',
     type: 'C',
-    gpa: 5.9,
+    gpa: 66,
     year: 2,
     major: 'Ingeniería Civil Industrial',
     phone: '+56 9 6789 0123',
     availableHours: 12,
     isSelected: false,
-    subjectGrade: 5.8,
+    subjectGrade: 62,
     experience: []
+  },
+  {
+    id: '7',
+    name: 'Camila Herrera Soto',
+    email: 'camila.herrera@usm.cl',
+    studentId: '2020987654',
+    type: 'A',
+    gpa: 89,
+    year: 5,
+    major: 'Ingeniería Civil en Computación',
+    phone: '+56 9 7890 1234',
+    availableHours: 22,
+    isSelected: false,
+    subjectGrade: 92,
+    experience: [
+      {
+        subject: 'Programación Avanzada',
+        semester: 'Primavera',
+        year: 2023,
+        performance: 'Excelente',
+        professor: 'Dr. Carlos Mendoza'
+      },
+      {
+        subject: 'Bases de Datos',
+        semester: 'Otoño',
+        year: 2023,
+        performance: 'Excelente',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
+  },
+  {
+    id: '8',
+    name: 'Ricardo Peña Moreno',
+    email: 'ricardo.pena@usm.cl',
+    studentId: '2021876543',
+    type: 'B',
+    gpa: 76,
+    year: 4,
+    major: 'Ingeniería Civil en Computación',
+    phone: '+56 9 8901 2345',
+    availableHours: 16,
+    isSelected: false,
+    subjectGrade: 82,
+    experience: [
+      {
+        subject: 'Algoritmos y Estructuras de Datos',
+        semester: 'Otoño',
+        year: 2023,
+        performance: 'Muy Bueno',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
+  },
+  {
+    id: '9',
+    name: 'Isabella Vargas Cruz',
+    email: 'isabella.vargas@usm.cl',
+    studentId: '2022765432',
+    type: 'C',
+    gpa: 71,
+    year: 3,
+    major: 'Ingeniería Civil Matemática',
+    phone: '+56 9 9012 3456',
+    availableHours: 14,
+    isSelected: false,
+    subjectGrade: 68,
+    experience: []
+  },
+  {
+    id: '10',
+    name: 'Sebastián Lagos Díaz',
+    email: 'sebastian.lagos@usm.cl',
+    studentId: '2020654321',
+    type: 'A',
+    gpa: 85,
+    year: 5,
+    major: 'Ingeniería Civil Industrial',
+    phone: '+56 9 0123 4567',
+    availableHours: 20,
+    isSelected: false,
+    subjectGrade: 86,
+    experience: [
+      {
+        subject: 'Bases de Datos',
+        semester: 'Primavera',
+        year: 2022,
+        performance: 'Muy Bueno',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
   }
 ];

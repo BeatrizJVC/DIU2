@@ -44,9 +44,9 @@ const Index = () => {
   
   const { toast } = useToast();
 
-  // Filter assistants based on current filters
+  // Filter and sort assistants based on current filters and selected subject
   const filteredAssistants = useMemo(() => {
-    return assistants.filter(assistant => {
+    let filtered = assistants.filter(assistant => {
       // Search filter
       if (filters.search) {
         const searchTerm = filters.search.toLowerCase();
@@ -74,7 +74,23 @@ const Index = () => {
 
       return true;
     });
-  }, [assistants, filters]);
+
+    // Sort assistants: prioritize those with experience in selected subject
+    if (selectedSubject) {
+      filtered.sort((a, b) => {
+        const aHasExperience = a.experience.some(exp => exp.subject === selectedSubject.name);
+        const bHasExperience = b.experience.some(exp => exp.subject === selectedSubject.name);
+        
+        if (aHasExperience && !bHasExperience) return -1;
+        if (!aHasExperience && bHasExperience) return 1;
+        
+        // If both have experience or both don't, sort by GPA descending
+        return b.gpa - a.gpa;
+      });
+    }
+
+    return filtered;
+  }, [assistants, filters, selectedSubject]);
 
   const selectedAssistants = assistants.filter(a => a.isSelected);
 
@@ -201,7 +217,7 @@ const Index = () => {
                   <span className="text-muted-foreground">PGA promedio:</span>
                   <span className="font-medium">
                     {selectedAssistants.length > 0 
-                      ? (selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length).toFixed(1)
+                      ? Math.round(selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length)
                       : '---'
                     }
                   </span>
@@ -212,9 +228,9 @@ const Index = () => {
         )}
 
         {selectedSubject && (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Main Content */}
-            <div className="lg:col-span-3 space-y-6">
+            <div className="lg:col-span-2 space-y-6">
               {/* Filters */}
               <AssistantFilters
                 filters={filters}

@@ -44,7 +44,7 @@ export function SelectedAssistants({
   const totalHours = selectedAssistants.reduce((sum, assistant) => sum + assistant.availableHours, 0);
   
   return (
-    <Card className="sticky top-4">
+    <Card className="h-fit">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
@@ -90,7 +90,7 @@ export function SelectedAssistants({
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Promedio PGA:</span>
                 <span className="font-medium">
-                  {(selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length).toFixed(1)}
+                  {Math.round(selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length)}
                 </span>
               </div>
               <div className="flex justify-between text-sm">
@@ -111,7 +111,7 @@ export function SelectedAssistants({
             <Separator />
 
             {/* Selected Assistants List */}
-            <div className="space-y-3 max-h-60 overflow-y-auto">
+            <div className="space-y-3">
               {selectedAssistants.map((assistant) => (
                 <div
                   key={assistant.id}
@@ -142,7 +142,7 @@ export function SelectedAssistants({
                         <Clock className="h-3 w-3" />
                         <span>{assistant.availableHours}h</span>
                       </span>
-                      <span>PGA: {assistant.gpa.toFixed(1)}</span>
+                      <span>PGA: {assistant.gpa}</span>
                     </div>
                   </div>
                   

@@ -97,13 +97,13 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
           <div className="flex items-center space-x-2">
             <Star className="h-4 w-4 text-academic" />
             <span className="text-muted-foreground">PGA:</span>
-            <span className="font-medium">{assistant.gpa.toFixed(1)}</span>
+            <span className="font-medium">{assistant.gpa}</span>
           </div>
           
           <div className="flex items-center space-x-2">
             <Award className="h-4 w-4 text-success" />
             <span className="text-muted-foreground">Nota:</span>
-            <span className="font-medium">{assistant.subjectGrade.toFixed(1)}</span>
+            <span className="font-medium">{assistant.subjectGrade}</span>
           </div>
           
           <div className="flex items-center space-x-2">
