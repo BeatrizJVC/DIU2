@@ -2,7 +2,7 @@ import { Assistant } from '@/types/assistant';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { CheckCircle, Clock, XCircle, HourglassIcon } from 'lucide-react';
+import { CheckCircle, Clock, XCircle, Hourglass } from 'lucide-react';
 
 interface AssistantStatusSectionProps {
   assistants: Assistant[];
@@ -11,7 +11,7 @@ interface AssistantStatusSectionProps {
 const getStatusIcon = (status: Assistant['status']) => {
   switch (status) {
     case 'Postulando':
-      return <HourglassIcon className="h-4 w-4" />;
+      return <Hourglass className="h-4 w-4" />;
     case 'En espera de confirmación':
       return <Clock className="h-4 w-4" />;
     case 'Confirmado':

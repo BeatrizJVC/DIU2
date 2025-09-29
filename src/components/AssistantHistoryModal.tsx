@@ -110,13 +110,6 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
                 <span className="font-medium">{assistant.year}° año</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">PGA:</span>
-                <div className="flex items-center space-x-2">
-                  <Star className="h-4 w-4 text-academic" />
-                  <span className="font-medium">{assistant.gpa}</span>
-                </div>
-              </div>
-              <div className="flex justify-between">
                 <span className="text-muted-foreground">Horas disponibles:</span>
                 <div className="flex items-center space-x-2">
                   <Clock className="h-4 w-4 text-primary" />
