@@ -114,6 +114,24 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected, 
               </span>
             </div>
           </div>
+          
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Créditos:</span>
+            <span className="font-medium">{assistant.academicCredits}</span>
+          </div>
+          
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Estado:</span>
+            <Badge 
+              variant="outline"
+              className={assistant.status === 'Confirmado' ? 'border-green-500 text-green-700' : 
+                        assistant.status === 'En espera de confirmación' ? 'border-yellow-500 text-yellow-700' :
+                        assistant.status === 'Rechazado' ? 'border-red-500 text-red-700' : 
+                        'border-blue-500 text-blue-700'}
+            >
+              {assistant.status}
+            </Badge>
+          </div>
         </div>
 
         <div>

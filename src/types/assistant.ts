@@ -28,6 +28,9 @@ export interface Assistant {
   paralelo: number; // Paralelo al que quiere unirse
   status: 'Postulando' | 'En espera de confirmación' | 'Confirmado' | 'Rechazado';
   selectionOrder?: number; // Orden de selección
+  academicCredits: number; // Créditos académicos (17-35)
+  studentStatus: 'Regular' | 'Riesgo académico'; // Calidad de estudiante
+  applicationComment: string; // Comentario de postulación
 }
 
 export interface Subject {

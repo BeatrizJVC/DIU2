@@ -90,6 +90,14 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
                 <span className="font-medium">{assistant.phone}</span>
               </div>
               <div className="flex justify-between">
+                <span className="text-muted-foreground">Calidad de Estudiante:</span>
+                <Badge 
+                  className={assistant.studentStatus === 'Regular' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}
+                >
+                  {assistant.studentStatus}
+                </Badge>
+              </div>
+              <div className="flex justify-between">
                 <span className="text-muted-foreground">Carrera:</span>
                 <span className="font-medium text-sm">{assistant.major}</span>
               </div>
@@ -108,6 +116,14 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Año de carrera:</span>
                 <span className="font-medium">{assistant.year}° año</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Promedio:</span>
+                <span className="font-medium">{assistant.gpa}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Créditos Académicos:</span>
+                <span className="font-medium">{assistant.academicCredits}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Horas disponibles:</span>
@@ -145,6 +161,21 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
             </CardContent>
           </Card>
         </div>
+
+        {/* Comentario de Postulación */}
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center space-x-2">
+              <Languages className="h-5 w-5 text-primary" />
+              <span>Comentario de Postulación</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="bg-muted/50 p-4 rounded-lg">
+              <p className="text-sm leading-relaxed">{assistant.applicationComment}</p>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Experiencia como Ayudante */}
         <Card className="mt-6">

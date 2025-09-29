@@ -49,6 +49,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 85,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 28,
+    studentStatus: 'Regular',
+    applicationComment: 'Tengo amplia experiencia en programación avanzada y me interesa mucho ayudar a los estudiantes nuevos. He trabajado como ayudante anteriormente y creo que puedo aportar mucho al curso.',
     experience: [
       {
         subject: 'Programación Avanzada',
@@ -92,6 +95,9 @@ export const mockAssistants: Assistant[] = [
     paralelo: 2,
     status: 'Confirmado',
     selectionOrder: 1,
+    academicCredits: 24,
+    studentStatus: 'Regular',
+    applicationComment: 'Aunque no tengo experiencia específica en esta materia, estoy muy motivado para aprender y ayudar. Mi trasfondo en ingeniería industrial me da una perspectiva diferente que creo puede ser útil.',
     experience: [
       {
         subject: 'Investigación de Operaciones',
@@ -118,6 +124,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 65,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 22,
+    studentStatus: 'Riesgo académico',
+    applicationComment: 'Es mi primera experiencia como ayudante, pero estoy muy comprometida con mis estudios y quiero ayudar a otros estudiantes que puedan estar pasando por dificultades similares.',
     experience: []
   },
   {
@@ -136,6 +145,9 @@ export const mockAssistants: Assistant[] = [
     paralelo: 1,
     status: 'En espera de confirmación',
     selectionOrder: 2,
+    academicCredits: 32,
+    studentStatus: 'Regular',
+    applicationComment: 'Mi formación en matemáticas me ha dado una base sólida para entender los fundamentos de la programación. He sido ayudante en múltiples cursos y me gusta el desafío de explicar conceptos complejos.',
     experience: [
       {
         subject: 'Cálculo III',
@@ -170,6 +182,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 75,
     paralelo: 2,
     status: 'Postulando',
+    academicCredits: 26,
+    studentStatus: 'Regular',
+    applicationComment: 'Aunque mi carrera es química, me fascina la programación y creo que puedo aportar una perspectiva interdisciplinaria. Tengo experiencia previa como ayudante.',
     experience: [
       {
         subject: 'Termodinámica',
@@ -196,6 +211,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 62,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 20,
+    studentStatus: 'Riesgo académico',
+    applicationComment: 'Necesito mejorar mis habilidades de programación y creo que ser ayudante me ayudará a reforzar mis conocimientos mientras ayudo a otros.',
     experience: []
   },
   {
@@ -213,6 +231,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 92,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 30,
+    studentStatus: 'Regular',
+    applicationComment: 'He sido ayudante en varios cursos anteriormente y siempre he recibido excelentes evaluaciones. Me apasiona enseñar y ayudar a los estudiantes a superar sus dificultades.',
     experience: [
       {
         subject: 'Programación Avanzada',
@@ -255,6 +276,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 82,
     paralelo: 2,
     status: 'Postulando',
+    academicCredits: 27,
+    studentStatus: 'Regular',
+    applicationComment: 'Tengo experiencia en algoritmos y estructuras de datos, y me gustaría expandir mi conocimiento ayudando en programación avanzada.',
     experience: [
       {
         subject: 'Algoritmos y Estructuras de Datos',
@@ -281,6 +305,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 68,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 23,
+    studentStatus: 'Regular',
+    applicationComment: 'Mi formación matemática me permite entender los aspectos teóricos de la programación. Aunque no tengo experiencia previa, estoy muy motivada.',
     experience: []
   },
   {
@@ -298,6 +325,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 86,
     paralelo: 2,
     status: 'Postulando',
+    academicCredits: 29,
+    studentStatus: 'Regular',
+    applicationComment: 'He trabajado con bases de datos anteriormente y quiero ampliar mis conocimientos a programación avanzada. Creo que mi experiencia en industrial aporta una visión práctica.',
     experience: [
       {
         subject: 'Bases de Datos',
@@ -324,6 +354,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 78,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 25,
+    studentStatus: 'Regular',
+    applicationComment: 'Tengo experiencia previa como ayudante en programación avanzada y me gustaría continuar ayudando en este curso que me parece fundamental.',
     experience: [
       {
         subject: 'Programación Avanzada',
@@ -350,6 +383,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 58,
     paralelo: 2,
     status: 'Postulando',
+    academicCredits: 19,
+    studentStatus: 'Riesgo académico',
+    applicationComment: 'Aunque mi nota no fue la mejor, creo que enseñar me ayudará a consolidar mis conocimientos y mejorar mi rendimiento académico.',
     experience: []
   },
   {
@@ -367,6 +403,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 91,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 31,
+    studentStatus: 'Regular',
+    applicationComment: 'Tengo amplia experiencia como ayudante y excelentes calificaciones. Me especializo en algoritmos y estructuras de datos, y me encanta resolver problemas complejos.',
     experience: [
       {
         subject: 'Algoritmos y Estructuras de Datos',
@@ -401,6 +440,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 73,
     paralelo: 2,
     status: 'Postulando',
+    academicCredits: 24,
+    studentStatus: 'Regular',
+    applicationComment: 'Es mi primera experiencia como ayudante, pero estoy muy motivado. Creo que mi perspectiva desde la ingeniería industrial puede aportar valor al curso.',
     experience: []
   },
   {
@@ -418,6 +460,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 60,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 18,
+    studentStatus: 'Riesgo académico',
+    applicationComment: 'Aunque mi rendimiento no ha sido el mejor, creo que ser ayudante me motivará a mejorar y me dará la oportunidad de reforzar mis conocimientos.',
     experience: []
   },
   {
@@ -435,6 +480,9 @@ export const mockAssistants: Assistant[] = [
     subjectGrade: 89,
     paralelo: 1,
     status: 'Postulando',
+    academicCredits: 33,
+    studentStatus: 'Regular',
+    applicationComment: 'Tengo experiencia previa como ayudante en programación avanzada y siempre he recibido excelentes evaluaciones de los estudiantes y profesores.',
     experience: [
       {
         subject: 'Programación Avanzada',
