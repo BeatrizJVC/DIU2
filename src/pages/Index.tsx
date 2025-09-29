@@ -6,12 +6,13 @@ import { AssistantHistoryModal } from '@/components/AssistantHistoryModal';
 import { CollapsibleFilters } from '@/components/CollapsibleFilters';
 import { SelectedAssistants } from '@/components/SelectedAssistants';
 import { SubjectSelector } from '@/components/SubjectSelector';
-import { AssistantStatusSection } from '@/components/AssistantStatusSection';
+import { AssistantStatusTabs } from '@/components/AssistantStatusTabs';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import utfsmLogo from '@/assets/utfsm-logo.png';
 import {
   GraduationCap,
   BookOpen,
@@ -152,13 +153,16 @@ const Index = () => {
       <div className="bg-gradient-header text-white shadow-strong">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold mb-1">
-                Plataforma de Ayudantías Unificadas
-              </h1>
-              <p className="text-sm opacity-90">
-                Gestión de selección de ayudantes - Vista Profesor
-              </p>
+            <div className="flex items-center space-x-4">
+              <img src={utfsmLogo} alt="Universidad Técnica Federico Santa María" className="h-12 w-auto" />
+              <div>
+                <h1 className="text-2xl font-bold mb-1">
+                  Plataforma de Ayudantías Unificadas
+                </h1>
+                <p className="text-sm opacity-90">
+                  Gestión de selección de ayudantes - Vista Profesor
+                </p>
+              </div>
             </div>
             <div className="text-right">
               <div className="flex items-center space-x-2 text-xs opacity-90">
@@ -201,35 +205,35 @@ const Index = () => {
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-                <div className="flex items-center space-x-1">
-                  <Users className="h-3 w-3 text-primary" />
-                  <span className="text-muted-foreground">Postulantes:</span>
-                  <span className="font-medium">{assistants.length}</span>
-                </div>
-                <div className="flex items-center space-x-1">
-                  <GraduationCap className="h-3 w-3 text-success" />
-                  <span className="text-muted-foreground">Seleccionados:</span>
-                  <span className="font-medium">{selectedAssistants.length}</span>
-                </div>
-                <div className="flex items-center space-x-1">
-                  <Clock className="h-3 w-3 text-warning" />
-                  <span className="text-muted-foreground">Horas totales:</span>
-                  <span className="font-medium">
-                    {selectedAssistants.reduce((sum, a) => sum + a.availableHours, 0)}h
-                  </span>
-                </div>
-                <div className="flex items-center space-x-1">
-                  <Star className="h-3 w-3 text-academic" />
-                  <span className="text-muted-foreground">Nota promedio:</span>
-                  <span className="font-medium">
-                    {selectedAssistants.length > 0 
-                      ? Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)
-                      : '---'
-                    }/100
-                  </span>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+              <div className="flex items-center space-x-1">
+                <Users className="h-3 w-3 text-primary" />
+                <span className="text-muted-foreground">Postulantes:</span>
+                <span className="font-medium">{assistants.length}</span>
               </div>
+              <div className="flex items-center space-x-1">
+                <GraduationCap className="h-3 w-3 text-success" />
+                <span className="text-muted-foreground">Seleccionados:</span>
+                <span className="font-medium">{selectedAssistants.length}</span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <Clock className="h-3 w-3 text-warning" />
+                <span className="text-muted-foreground">Horas totales:</span>
+                <span className="font-medium">
+                  {selectedAssistants.reduce((sum, a) => sum + a.availableHours, 0)}h
+                </span>
+              </div>
+              <div className="flex items-center space-x-1">
+                <Star className="h-3 w-3 text-academic" />
+                <span className="text-muted-foreground">Nota promedio:</span>
+                <span className="font-medium">
+                  {selectedAssistants.length > 0 
+                    ? Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)
+                    : '---'
+                  }/100
+                </span>
+              </div>
+            </div>
             </CardContent>
           </Card>
         )}
@@ -259,6 +263,7 @@ const Index = () => {
                       onSelect={handleSelectAssistant}
                       onViewHistory={handleViewHistory}
                       isSelected={assistant.isSelected}
+                      selectedSubject={selectedSubject?.name}
                     />
                   ))}
                 </div>
@@ -277,7 +282,7 @@ const Index = () => {
                 selectedCount={selectedAssistants.length}
               />
               
-              <AssistantStatusSection assistants={assistants} />
+              <AssistantStatusTabs assistants={assistants} />
               
               <SelectedAssistants
                 selectedAssistants={selectedAssistants}

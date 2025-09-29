@@ -22,6 +22,7 @@ interface AssistantCardProps {
   onSelect: (id: string) => void;
   onViewHistory: (assistant: Assistant) => void;
   isSelected: boolean;
+  selectedSubject?: string;
 }
 
 const getTypeColor = (type: Assistant['type']) => {
@@ -50,7 +51,7 @@ const getTypeDescription = (type: Assistant['type']) => {
   }
 };
 
-export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }: AssistantCardProps) {
+export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected, selectedSubject }: AssistantCardProps) {
   return (
     <Card className={cn(
       'relative transition-all duration-300 hover:shadow-medium hover:scale-[1.02] cursor-pointer',
@@ -99,17 +100,20 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
             <span className="font-medium">{getTypeDescription(assistant.type)}</span>
           </div>
           
-          {assistant.experience.length > 0 && (
-            <div className="flex items-center justify-between">
-              <span className="text-muted-foreground">Experiencia:</span>
-              <div className="flex items-center space-x-1">
-                <Star className="h-3 w-3 text-warning" />
-                <span className="font-medium text-xs">
-                  {assistant.experience.length} ayudantía{assistant.experience.length > 1 ? 's' : ''}
-                </span>
-              </div>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Experiencia:</span>
+            <div className="flex items-center space-x-1">
+              <Star className="h-3 w-3 text-warning" />
+              <span className="font-medium text-xs">
+                {(() => {
+                  const subjectExperience = selectedSubject 
+                    ? assistant.experience.filter(exp => exp.subject === selectedSubject).length
+                    : assistant.experience.length;
+                  return `${subjectExperience} ayudantía${subjectExperience !== 1 ? 's' : ''}`;
+                })()}
+              </span>
             </div>
-          )}
+          </div>
         </div>
 
         <div>

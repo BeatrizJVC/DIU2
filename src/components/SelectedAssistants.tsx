@@ -81,24 +81,26 @@ export function SelectedAssistants({
         ) : (
           <>
             {/* Summary */}
-            <div className="bg-gradient-secondary rounded-lg p-4 space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Total de horas:</span>
-                <div className="flex items-center space-x-1">
-                  <Clock className="h-4 w-4 text-primary" />
-                  <span className="font-medium">{totalHours}h/semana</span>
+            <div className="bg-gradient-secondary rounded-lg p-4">
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Total horas:</span>
+                  <div className="flex items-center space-x-1">
+                    <Clock className="h-3 w-3 text-primary" />
+                    <span className="font-medium">{totalHours}h</span>
+                  </div>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Nota prom:</span>
+                  <div className="flex items-center space-x-1">
+                    <Star className="h-3 w-3 text-primary" />
+                    <span className="font-medium">
+                      {Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)}/100
+                    </span>
+                  </div>
                 </div>
               </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Nota promedio:</span>
-                <div className="flex items-center space-x-1">
-                  <Star className="h-4 w-4 text-primary" />
-                  <span className="font-medium">
-                    {Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)}/100
-                  </span>
-                </div>
-              </div>
-              <div className="flex justify-between text-sm">
+              <div className="mt-3 flex justify-between text-sm">
                 <span className="text-muted-foreground">Distribución:</span>
                 <div className="flex space-x-1">
                   {['A', 'B', 'C'].map(type => {
