@@ -171,7 +171,7 @@ const Index = () => {
               </div>
               <div className="flex items-center space-x-2 text-xs opacity-90">
                 <Calendar className="h-3 w-3" />
-                <span>Período Académico 2024</span>
+                <span>Período Académico 2025 (test)</span>
               </div>
             </div>
           </div>
