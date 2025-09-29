@@ -260,5 +260,126 @@ export const mockAssistants: Assistant[] = [
         professor: 'Dr. Carlos Mendoza'
       }
     ]
+  },
+  {
+    id: '11',
+    name: 'Fernanda Muñoz Ruiz',
+    email: 'fernanda.munoz@usm.cl',
+    studentId: '2022345123',
+    type: 'B',
+    gpa: 74,
+    year: 3,
+    major: 'Ingeniería Civil en Computación',
+    phone: '+56 9 1234 5670',
+    availableHours: 18,
+    isSelected: false,
+    subjectGrade: 78,
+    experience: [
+      {
+        subject: 'Programación Avanzada',
+        semester: 'Otoño',
+        year: 2023,
+        performance: 'Bueno',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
+  },
+  {
+    id: '12',
+    name: 'Cristóbal Núñez Parra',
+    email: 'cristobal.nunez@usm.cl',
+    studentId: '2023456234',
+    type: 'C',
+    gpa: 69,
+    year: 2,
+    major: 'Ingeniería Civil Matemática',
+    phone: '+56 9 2345 6781',
+    availableHours: 12,
+    isSelected: false,
+    subjectGrade: 58,
+    experience: []
+  },
+  {
+    id: '13',
+    name: 'Paulina Espinoza Vera',
+    email: 'paulina.espinoza@usm.cl',
+    studentId: '2021567345',
+    type: 'A',
+    gpa: 88,
+    year: 4,
+    major: 'Ingeniería Civil en Computación',
+    phone: '+56 9 3456 7892',
+    availableHours: 22,
+    isSelected: false,
+    subjectGrade: 91,
+    experience: [
+      {
+        subject: 'Algoritmos y Estructuras de Datos',
+        semester: 'Primavera',
+        year: 2023,
+        performance: 'Excelente',
+        professor: 'Dr. Carlos Mendoza'
+      },
+      {
+        subject: 'Bases de Datos',
+        semester: 'Otoño',
+        year: 2023,
+        performance: 'Muy Bueno',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
+  },
+  {
+    id: '14',
+    name: 'Matías Godoy Reyes',
+    email: 'matias.godoy@usm.cl',
+    studentId: '2022678456',
+    type: 'B',
+    gpa: 71,
+    year: 3,
+    major: 'Ingeniería Civil Industrial',
+    phone: '+56 9 4567 8903',
+    availableHours: 16,
+    isSelected: false,
+    subjectGrade: 73,
+    experience: []
+  },
+  {
+    id: '15',
+    name: 'Javiera Contreras Soto',
+    email: 'javiera.contreras@usm.cl',
+    studentId: '2023789567',
+    type: 'C',
+    gpa: 65,
+    year: 2,
+    major: 'Ingeniería Civil Química',
+    phone: '+56 9 5678 9014',
+    availableHours: 10,
+    isSelected: false,
+    subjectGrade: 60,
+    experience: []
+  },
+  {
+    id: '16',
+    name: 'Ignacio Paredes Molina',
+    email: 'ignacio.paredes@usm.cl',
+    studentId: '2020890678',
+    type: 'A',
+    gpa: 90,
+    year: 5,
+    major: 'Ingeniería Civil en Computación',
+    phone: '+56 9 6789 0125',
+    availableHours: 24,
+    isSelected: false,
+    subjectGrade: 89,
+    experience: [
+      {
+        subject: 'Programación Avanzada',
+        semester: 'Primavera',
+        year: 2022,
+        performance: 'Excelente',
+        professor: 'Dr. Carlos Mendoza'
+      }
+    ]
   }
 ];

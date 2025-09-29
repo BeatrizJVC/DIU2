@@ -63,72 +63,48 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
         </div>
       )}
       
-      <CardHeader className="pb-4">
+      <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
-          <div className="flex items-center space-x-3">
-            <Avatar className="h-12 w-12 border-2 border-border">
+          <div className="flex items-center space-x-2">
+            <Avatar className="h-8 w-8 border border-border">
               <AvatarImage src={assistant.profileImage} />
               <AvatarFallback className="bg-gradient-secondary">
-                <User className="h-6 w-6 text-muted-foreground" />
+                <User className="h-4 w-4 text-muted-foreground" />
               </AvatarFallback>
             </Avatar>
             <div>
-              <h3 className="font-semibold text-lg text-card-foreground">
+              <h3 className="font-semibold text-sm text-card-foreground">
                 {assistant.name}
               </h3>
-              <p className="text-sm text-muted-foreground">{assistant.studentId}</p>
+              <p className="text-xs text-muted-foreground">{assistant.studentId}</p>
             </div>
           </div>
           
-          <Badge className={cn('text-xs font-medium', getTypeColor(assistant.type))}>
-            Tipo {assistant.type}
+          <Badge className={cn('text-xs font-medium px-2 py-1', getTypeColor(assistant.type))}>
+            {assistant.type}
           </Badge>
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-4 text-sm">
-          <div className="flex items-center space-x-2">
-            <GraduationCap className="h-4 w-4 text-primary" />
-            <span className="text-muted-foreground">Año:</span>
-            <span className="font-medium">{assistant.year}°</span>
-          </div>
-          
-          <div className="flex items-center space-x-2">
-            <Star className="h-4 w-4 text-academic" />
-            <span className="text-muted-foreground">PGA:</span>
-            <span className="font-medium">{assistant.gpa}</span>
-          </div>
-          
-          <div className="flex items-center space-x-2">
-            <Award className="h-4 w-4 text-success" />
+      <CardContent className="space-y-3">
+        <div className="grid grid-cols-1 gap-2 text-sm">
+          <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Nota:</span>
             <span className="font-medium">{assistant.subjectGrade}</span>
           </div>
           
-          <div className="flex items-center space-x-2">
-            <Clock className="h-4 w-4 text-primary" />
-            <span className="text-muted-foreground">Horas:</span>
-            <span className="font-medium">{assistant.availableHours}h</span>
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Tipo:</span>
+            <span className="font-medium">{getTypeDescription(assistant.type)}</span>
           </div>
-        </div>
-
-        <div className="flex items-center space-x-2 text-sm">
-          <Mail className="h-4 w-4 text-primary" />
-          <span className="text-muted-foreground truncate">{assistant.email}</span>
         </div>
 
         <div>
           <p className="text-sm text-muted-foreground mb-1">Carrera</p>
-          <p className="font-medium text-sm">{assistant.major}</p>
+          <p className="font-medium text-xs leading-tight">{assistant.major}</p>
         </div>
 
-        <div>
-          <p className="text-sm text-muted-foreground mb-1">Clasificación</p>
-          <p className="text-sm">{getTypeDescription(assistant.type)}</p>
-        </div>
-
-        <div className="flex space-x-2 pt-2">
+        <div className="flex space-x-2 pt-1">
           <Button
             variant={isSelected ? "secondary" : "default"}
             size="sm"
@@ -136,7 +112,7 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
               e.stopPropagation();
               onSelect(assistant.id);
             }}
-            className="flex-1"
+            className="flex-1 text-xs h-7"
           >
             {isSelected ? 'Deseleccionar' : 'Seleccionar'}
           </Button>
@@ -148,9 +124,9 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
               e.stopPropagation();
               onViewHistory(assistant);
             }}
-            className="px-3"
+            className="px-2 h-7"
           >
-            <Eye className="h-4 w-4" />
+            <Eye className="h-3 w-3" />
           </Button>
         </div>
       </CardContent>

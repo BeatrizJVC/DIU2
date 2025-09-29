@@ -143,23 +143,23 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="bg-gradient-header text-white shadow-strong">
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold mb-2">
+              <h1 className="text-2xl font-bold mb-1">
                 Plataforma de Ayudantías Unificadas
               </h1>
-              <p className="text-lg opacity-90">
+              <p className="text-sm opacity-90">
                 Gestión de selección de ayudantes - Vista Profesor
               </p>
             </div>
             <div className="text-right">
-              <div className="flex items-center space-x-2 text-sm opacity-90">
-                <User className="h-4 w-4" />
+              <div className="flex items-center space-x-2 text-xs opacity-90">
+                <User className="h-3 w-3" />
                 <span>Prof. Carlos Mendoza</span>
               </div>
-              <div className="flex items-center space-x-2 text-sm opacity-90">
-                <Calendar className="h-4 w-4" />
+              <div className="flex items-center space-x-2 text-xs opacity-90">
+                <Calendar className="h-3 w-3" />
                 <span>Período Académico 2024</span>
               </div>
             </div>
@@ -168,7 +168,7 @@ const Index = () => {
       </div>
 
       {/* Subject Selector */}
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-3">
         <SubjectSelector
           subjects={mockSubjects}
           selectedSubject={selectedSubject}
@@ -176,44 +176,44 @@ const Index = () => {
         />
 
         {selectedSubject && (
-          <Card className="mb-6 shadow-soft">
-            <CardHeader>
+          <Card className="mb-4 shadow-soft">
+            <CardHeader className="pb-3">
               <CardTitle className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <BookOpen className="h-6 w-6 text-primary" />
+                <div className="flex items-center space-x-2">
+                  <BookOpen className="h-5 w-5 text-primary" />
                   <div>
-                    <h2 className="text-xl font-semibold">{selectedSubject.name}</h2>
-                    <p className="text-sm text-muted-foreground font-normal">
+                    <h2 className="text-lg font-semibold">{selectedSubject.name}</h2>
+                    <p className="text-xs text-muted-foreground font-normal">
                       Código: {selectedSubject.code}
                     </p>
                   </div>
                 </div>
-                <Badge className="bg-gradient-primary text-primary-foreground">
-                  Máx. {selectedSubject.maxAssistants} ayudantes
+                <Badge className="bg-gradient-primary text-primary-foreground text-xs">
+                  Máx. {selectedSubject.maxAssistants}
                 </Badge>
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
-                <div className="flex items-center space-x-2">
-                  <Users className="h-4 w-4 text-primary" />
+            <CardContent className="pt-0">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                <div className="flex items-center space-x-1">
+                  <Users className="h-3 w-3 text-primary" />
                   <span className="text-muted-foreground">Postulantes:</span>
                   <span className="font-medium">{assistants.length}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <GraduationCap className="h-4 w-4 text-success" />
+                <div className="flex items-center space-x-1">
+                  <GraduationCap className="h-3 w-3 text-success" />
                   <span className="text-muted-foreground">Seleccionados:</span>
                   <span className="font-medium">{selectedAssistants.length}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="h-4 w-4 text-warning" />
+                <div className="flex items-center space-x-1">
+                  <Clock className="h-3 w-3 text-warning" />
                   <span className="text-muted-foreground">Horas totales:</span>
                   <span className="font-medium">
                     {selectedAssistants.reduce((sum, a) => sum + a.availableHours, 0)}h
                   </span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Star className="h-4 w-4 text-academic" />
+                <div className="flex items-center space-x-1">
+                  <Star className="h-3 w-3 text-academic" />
                   <span className="text-muted-foreground">PGA promedio:</span>
                   <span className="font-medium">
                     {selectedAssistants.length > 0 
@@ -228,9 +228,9 @@ const Index = () => {
         )}
 
         {selectedSubject && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4">
               {/* Filters */}
               <AssistantFilters
                 filters={filters}
@@ -244,16 +244,16 @@ const Index = () => {
               <div>
                 {filteredAssistants.length === 0 ? (
                 <Card>
-                  <CardContent className="py-12">
+                  <CardContent className="py-8">
                     <div className="text-center text-muted-foreground">
-                      <Users className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                      <h3 className="text-lg font-medium mb-2">No se encontraron ayudantes</h3>
-                      <p>Intenta ajustar los filtros de búsqueda</p>
+                      <Users className="h-8 w-8 mx-auto mb-3 opacity-50" />
+                      <h3 className="text-base font-medium mb-1">No se encontraron ayudantes</h3>
+                      <p className="text-sm">Intenta ajustar los filtros de búsqueda</p>
                     </div>
                   </CardContent>
                 </Card>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
                   {filteredAssistants.map((assistant) => (
                     <AssistantCard
                       key={assistant.id}
@@ -266,7 +266,8 @@ const Index = () => {
                 </div>
               )}
             </div>
-          </div>
+
+            </div>
 
             {/* Sidebar - Selected Assistants */}
             <div className="lg:col-span-1">
