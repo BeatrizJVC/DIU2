@@ -143,7 +143,7 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
             <CardContent>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">
-                  {assistant.subjectGrade}
+                  {assistant.subjectGrade}/100
                 </div>
                 <p className="text-sm text-muted-foreground">
                   Nota con la que aprobó la asignatura
@@ -183,7 +183,7 @@ export function AssistantHistoryModal({ assistant, open, onClose }: AssistantHis
                           Profesor: {exp.professor}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {exp.semester} {exp.year}
+                          {exp.semester} {exp.year} - {exp.type}
                         </p>
                       </div>
                       <Badge className={getPerformanceColor(exp.performance)}>

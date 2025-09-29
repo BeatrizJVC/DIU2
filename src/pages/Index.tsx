@@ -3,9 +3,10 @@ import { Assistant, Subject } from '@/types/assistant';
 import { mockAssistants, mockSubjects } from '@/data/mockData';
 import { AssistantCard } from '@/components/AssistantCard';
 import { AssistantHistoryModal } from '@/components/AssistantHistoryModal';
-import { AssistantFilters } from '@/components/AssistantFilters';
+import { CollapsibleFilters } from '@/components/CollapsibleFilters';
 import { SelectedAssistants } from '@/components/SelectedAssistants';
 import { SubjectSelector } from '@/components/SubjectSelector';
+import { AssistantStatusSection } from '@/components/AssistantStatusSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -25,7 +26,6 @@ interface FiltersState {
   search: string;
   type: 'A' | 'B' | 'C' | 'all';
   year: string;
-  minGPA: string;
   onlyAvailable: boolean;
 }
 
@@ -38,9 +38,10 @@ const Index = () => {
     search: '',
     type: 'all',
     year: 'all',
-    minGPA: '',
     onlyAvailable: false,
   });
+  
+  const [selectionOrder, setSelectionOrder] = useState<number>(1);
   
   const { toast } = useToast();
 
@@ -67,10 +68,6 @@ const Index = () => {
         return false;
       }
 
-      // GPA filter
-      if (filters.minGPA && assistant.gpa < parseFloat(filters.minGPA)) {
-        return false;
-      }
 
       return true;
     });
@@ -92,7 +89,9 @@ const Index = () => {
     return filtered;
   }, [assistants, filters, selectedSubject]);
 
-  const selectedAssistants = assistants.filter(a => a.isSelected);
+  const selectedAssistants = assistants
+    .filter(a => a.isSelected)
+    .sort((a, b) => (a.selectionOrder || 0) - (b.selectionOrder || 0));
 
   const handleSelectAssistant = (id: string) => {
     setAssistants(prev => prev.map(assistant => {
@@ -112,10 +111,18 @@ const Index = () => {
           });
         }
         
-        return { ...assistant, isSelected: newIsSelected };
+        return { 
+          ...assistant, 
+          isSelected: newIsSelected,
+          selectionOrder: newIsSelected ? selectionOrder : undefined
+        };
       }
       return assistant;
     }));
+    
+    if (assistants.find(a => a.id === id && !a.isSelected)) {
+      setSelectionOrder(prev => prev + 1);
+    }
   };
 
   const handleViewHistory = (assistant: Assistant) => {
@@ -214,12 +221,12 @@ const Index = () => {
                 </div>
                 <div className="flex items-center space-x-1">
                   <Star className="h-3 w-3 text-academic" />
-                  <span className="text-muted-foreground">PGA promedio:</span>
+                  <span className="text-muted-foreground">Nota promedio:</span>
                   <span className="font-medium">
                     {selectedAssistants.length > 0 
-                      ? Math.round(selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length)
+                      ? Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)
                       : '---'
-                    }
+                    }/100
                   </span>
                 </div>
               </div>
@@ -228,18 +235,9 @@ const Index = () => {
         )}
 
         {selectedSubject && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-4">
-              {/* Filters */}
-              <AssistantFilters
-                filters={filters}
-                onFiltersChange={setFilters}
-                totalCount={assistants.length}
-                filteredCount={filteredAssistants.length}
-                selectedCount={selectedAssistants.length}
-              />
-
+            <div className="lg:col-span-3 space-y-4">
               {/* Assistants Grid */}
               <div>
                 {filteredAssistants.length === 0 ? (
@@ -269,8 +267,18 @@ const Index = () => {
 
             </div>
 
-            {/* Sidebar - Selected Assistants */}
-            <div className="lg:col-span-1">
+            {/* Right Sidebar - Filters and Selected Assistants */}
+            <div className="lg:col-span-1 space-y-4">
+              <CollapsibleFilters
+                filters={filters}
+                onFiltersChange={setFilters}
+                totalCount={assistants.length}
+                filteredCount={filteredAssistants.length}
+                selectedCount={selectedAssistants.length}
+              />
+              
+              <AssistantStatusSection assistants={assistants} />
+              
               <SelectedAssistants
                 selectedAssistants={selectedAssistants}
                 maxAssistants={selectedSubject.maxAssistants}

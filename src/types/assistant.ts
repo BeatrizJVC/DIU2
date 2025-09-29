@@ -6,6 +6,7 @@ export interface AssistantExperience {
   year: number;
   performance: 'Excelente' | 'Muy Bueno' | 'Bueno' | 'Regular';
   professor: string;
+  type: 'Contacto' | 'Laboratorio' | 'Corrección';
 }
 
 export interface Assistant {
@@ -20,10 +21,13 @@ export interface Assistant {
   phone: string;
   availableHours: number;
   experience: AssistantExperience[];
-  subjectGrade: number; // Nota con la que aprobó la asignatura
+  subjectGrade: number; // Nota con la que aprobó la asignatura (0-100)
   isSelected: boolean;
   profileImage?: string;
   cv?: string;
+  paralelo: number; // Paralelo al que quiere unirse
+  status: 'Postulando' | 'En espera de confirmación' | 'Confirmado' | 'Rechazado';
+  selectionOrder?: number; // Orden de selección
 }
 
 export interface Subject {

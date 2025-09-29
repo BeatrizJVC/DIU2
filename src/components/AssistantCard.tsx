@@ -12,7 +12,8 @@ import {
   Eye, 
   Check,
   User,
-  Award
+  Award,
+  BookOpen
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -90,13 +91,25 @@ export function AssistantCard({ assistant, onSelect, onViewHistory, isSelected }
         <div className="grid grid-cols-1 gap-2 text-sm">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Nota:</span>
-            <span className="font-medium">{assistant.subjectGrade}</span>
+            <span className="font-medium">{assistant.subjectGrade}/100</span>
           </div>
           
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground">Tipo:</span>
             <span className="font-medium">{getTypeDescription(assistant.type)}</span>
           </div>
+          
+          {assistant.experience.length > 0 && (
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">Experiencia:</span>
+              <div className="flex items-center space-x-1">
+                <Star className="h-3 w-3 text-warning" />
+                <span className="font-medium text-xs">
+                  {assistant.experience.length} ayudantía{assistant.experience.length > 1 ? 's' : ''}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         <div>

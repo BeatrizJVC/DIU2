@@ -47,20 +47,32 @@ export const mockAssistants: Assistant[] = [
     availableHours: 20,
     isSelected: false,
     subjectGrade: 85,
+    paralelo: 1,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Programación Avanzada',
         semester: 'Otoño',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Contacto'
+      },
+      {
+        subject: 'Programación Avanzada',
+        semester: 'Primavera',
+        year: 2022,
+        performance: 'Muy Bueno',
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Laboratorio'
       },
       {
         subject: 'Algoritmos y Estructuras de Datos',
         semester: 'Primavera',
         year: 2022,
         performance: 'Muy Bueno',
-        professor: 'Dra. Ana López'
+        professor: 'Dra. Ana López',
+        type: 'Corrección'
       }
     ]
   },
@@ -77,13 +89,17 @@ export const mockAssistants: Assistant[] = [
     availableHours: 15,
     isSelected: true,
     subjectGrade: 70,
+    paralelo: 2,
+    status: 'Confirmado',
+    selectionOrder: 1,
     experience: [
       {
         subject: 'Investigación de Operaciones',
         semester: 'Otoño',
         year: 2023,
         performance: 'Bueno',
-        professor: 'Dr. Roberto Fuentes'
+        professor: 'Dr. Roberto Fuentes',
+        type: 'Contacto'
       }
     ]
   },
@@ -100,6 +116,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 10,
     isSelected: false,
     subjectGrade: 65,
+    paralelo: 1,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -115,20 +133,25 @@ export const mockAssistants: Assistant[] = [
     availableHours: 25,
     isSelected: true,
     subjectGrade: 88,
+    paralelo: 1,
+    status: 'En espera de confirmación',
+    selectionOrder: 2,
     experience: [
       {
         subject: 'Cálculo III',
         semester: 'Primavera',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dr. Fernando Torres'
+        professor: 'Dr. Fernando Torres',
+        type: 'Laboratorio'
       },
       {
         subject: 'Álgebra Lineal',
         semester: 'Otoño',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dra. Patricia Soto'
+        professor: 'Dra. Patricia Soto',
+        type: 'Corrección'
       }
     ]
   },
@@ -145,13 +168,16 @@ export const mockAssistants: Assistant[] = [
     availableHours: 18,
     isSelected: false,
     subjectGrade: 75,
+    paralelo: 2,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Termodinámica',
         semester: 'Otoño',
         year: 2023,
         performance: 'Muy Bueno',
-        professor: 'Dr. Miguel Vargas'
+        professor: 'Dr. Miguel Vargas',
+        type: 'Contacto'
       }
     ]
   },
@@ -168,6 +194,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 12,
     isSelected: false,
     subjectGrade: 62,
+    paralelo: 1,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -183,20 +211,32 @@ export const mockAssistants: Assistant[] = [
     availableHours: 22,
     isSelected: false,
     subjectGrade: 92,
+    paralelo: 1,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Programación Avanzada',
         semester: 'Primavera',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Contacto'
+      },
+      {
+        subject: 'Programación Avanzada',
+        semester: 'Otoño',
+        year: 2022,
+        performance: 'Muy Bueno',
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Laboratorio'
       },
       {
         subject: 'Bases de Datos',
         semester: 'Otoño',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Corrección'
       }
     ]
   },
@@ -213,13 +253,16 @@ export const mockAssistants: Assistant[] = [
     availableHours: 16,
     isSelected: false,
     subjectGrade: 82,
+    paralelo: 2,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Algoritmos y Estructuras de Datos',
         semester: 'Otoño',
         year: 2023,
         performance: 'Muy Bueno',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Laboratorio'
       }
     ]
   },
@@ -236,6 +279,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 14,
     isSelected: false,
     subjectGrade: 68,
+    paralelo: 1,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -251,13 +296,16 @@ export const mockAssistants: Assistant[] = [
     availableHours: 20,
     isSelected: false,
     subjectGrade: 86,
+    paralelo: 2,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Bases de Datos',
         semester: 'Primavera',
         year: 2022,
         performance: 'Muy Bueno',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Contacto'
       }
     ]
   },
@@ -274,13 +322,16 @@ export const mockAssistants: Assistant[] = [
     availableHours: 18,
     isSelected: false,
     subjectGrade: 78,
+    paralelo: 1,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Programación Avanzada',
         semester: 'Otoño',
         year: 2023,
         performance: 'Bueno',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Corrección'
       }
     ]
   },
@@ -297,6 +348,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 12,
     isSelected: false,
     subjectGrade: 58,
+    paralelo: 2,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -312,20 +365,24 @@ export const mockAssistants: Assistant[] = [
     availableHours: 22,
     isSelected: false,
     subjectGrade: 91,
+    paralelo: 1,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Algoritmos y Estructuras de Datos',
         semester: 'Primavera',
         year: 2023,
         performance: 'Excelente',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Laboratorio'
       },
       {
         subject: 'Bases de Datos',
         semester: 'Otoño',
         year: 2023,
         performance: 'Muy Bueno',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Contacto'
       }
     ]
   },
@@ -342,6 +399,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 16,
     isSelected: false,
     subjectGrade: 73,
+    paralelo: 2,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -357,6 +416,8 @@ export const mockAssistants: Assistant[] = [
     availableHours: 10,
     isSelected: false,
     subjectGrade: 60,
+    paralelo: 1,
+    status: 'Postulando',
     experience: []
   },
   {
@@ -372,13 +433,16 @@ export const mockAssistants: Assistant[] = [
     availableHours: 24,
     isSelected: false,
     subjectGrade: 89,
+    paralelo: 1,
+    status: 'Postulando',
     experience: [
       {
         subject: 'Programación Avanzada',
         semester: 'Primavera',
         year: 2022,
         performance: 'Excelente',
-        professor: 'Dr. Carlos Mendoza'
+        professor: 'Dr. Carlos Mendoza',
+        type: 'Contacto'
       }
     ]
   }

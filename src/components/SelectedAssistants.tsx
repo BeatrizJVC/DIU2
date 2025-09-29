@@ -11,7 +11,9 @@ import {
   AlertCircle,
   User,
   GraduationCap,
-  Clock
+  Clock,
+  BookOpen,
+  Star
 } from 'lucide-react';
 
 interface SelectedAssistantsProps {
@@ -88,10 +90,13 @@ export function SelectedAssistants({
                 </div>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Promedio PGA:</span>
-                <span className="font-medium">
-                  {Math.round(selectedAssistants.reduce((sum, a) => sum + a.gpa, 0) / selectedAssistants.length)}
-                </span>
+                <span className="text-muted-foreground">Nota promedio:</span>
+                <div className="flex items-center space-x-1">
+                  <Star className="h-4 w-4 text-primary" />
+                  <span className="font-medium">
+                    {Math.round(selectedAssistants.reduce((sum, a) => sum + a.subjectGrade, 0) / selectedAssistants.length)}/100
+                  </span>
+                </div>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Distribución:</span>
@@ -142,7 +147,13 @@ export function SelectedAssistants({
                         <Clock className="h-3 w-3" />
                         <span>{assistant.availableHours}h</span>
                       </span>
-                      <span>PGA: {assistant.gpa}</span>
+                      <span className="flex items-center space-x-1">
+                        <BookOpen className="h-3 w-3" />
+                        <span>{assistant.subjectGrade}/100</span>
+                      </span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      Paralelo {assistant.paralelo}
                     </div>
                   </div>
                   
